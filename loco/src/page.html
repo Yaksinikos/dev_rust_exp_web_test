@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Loco | Rust Web Lab</title>
+    <style>{{ style | safe }}</style>
+</head>
+<body>
+    <main>
+        <p class="eyebrow">Rust Web Lab</p>
+        <h1>Loco</h1>
+        <div class="grid">
+            <section>
+                <h2>Contact</h2>
+                <form method="post" action="/">
+                    <label>Name <input name="name" required></label>
+                    <label>Email <input name="email" type="email" required></label>
+                    <label>Message <textarea name="message" rows="4" required></textarea></label>
+                    <button type="submit">Send message</button>
+                </form>
+                <p class="status" role="status">{{ status }}</p>
+            </section>
+            <section>
+                <h2>Landscape slideshow</h2>
+                <div class="viewport">
+                    <div class="track">
+                        {% for image in images %}
+                        <img alt="{{ image.alt }}" src="{{ image.src }}" aria-hidden="{{ image.hidden }}">
+                        {% endfor %}
+                    </div>
+                </div>
+                <label for="slide">Choose image</label>
+                <input id="slide" type="range" min="0" max="{{ last_slide }}" value="0">
+                <button id="autoplay" type="button">Pause slideshow</button>
+            </section>
+        </div>
+    </main>
+    <script>{{ script | safe }}</script>
+</body>
+</html>

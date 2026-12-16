@@ -1,0 +1,9 @@
+[package]
+name = "topcoat-demo"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+topcoat = "0.12.0"
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
+serde = { version = "1.0.229", features = ["derive"] }
